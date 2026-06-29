@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ürün Detayı | DELKA Savunma</title>
+  <style>
+    :root {
+      --navy: #152B4D;
+      --blue: #2F5496;
+      --deep: #1F3864;
+      --paper: #F4F6F9;
+      --soft: #EAF2FF;
+      --line: #D8E6F3;
+      --text: #767171;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1180px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand span { color: var(--blue); }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--deep);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a:hover { color: var(--blue); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 74px 0;
+      background: linear-gradient(135deg, var(--navy), var(--deep));
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -120px;
+      width: 520px;
+      height: 520px;
+      background: url('logo.png') center/contain no-repeat;
+      opacity: .08;
+      filter: grayscale(1) brightness(2);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #BFD7F4;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #E7EEF9;
+      max-width: 720px;
+      font-size: 18px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .primary { background: #fff; color: var(--navy); }
+    .primary:hover { transform: translateY(-2px); background: var(--soft); }
+    .outline { border-color: rgba(255,255,255,.34); color: #fff; background: rgba(255,255,255,.06); }
+    .outline:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+
+    section { padding: 64px 0; }
+
+    .detail-layout {
+      display: grid;
+      gap: 28px;
+    }
+
+    .catalog-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(21,43,77,.12);
+    }
+
+    .catalog-card h2 {
+      background: var(--navy);
+      color: #fff;
+      font-size: 18px;
+      padding: 18px 22px;
+    }
+
+    .catalog-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .note {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: var(--text);
+    }
+
+    footer {
+      padding: 30px 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .menu { display: none; }
+      .nav { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="DELKA Savunma Logo" />
+        <div>DELKA <span>SAVUNMA</span></div>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="aboutus.html">Hakkımızda</a>
+        <a href="services.html">Hizmetlerimiz</a>
+        <a href="selection-guide.html">Seçim Rehberi</a>
+        <a href="technical-request.html">İzolatör Talep Formu</a>
+        <a href="contact.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">Ürün Detayı</span>
+        <h1 id="productTitle">Ürün Detayı</h1>
+        <p>Teknik katalog görseli ve yük/deplasman tablosu.</p>
+        <div class="actions">
+          <a class="btn primary" href="index.html#products">Ürünlere Dön</a>
+          <a class="btn outline" href="#tableImage">Tabloya Git</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container detail-layout">
+        <div class="note" id="productNote">
+          Bu sayfada katalogdan alınan ürün görseli ve teknik tablo gösterilmektedir.
+        </div>
+
+        <article class="catalog-card">
+          <h2>Teknik katalog görseli</h2>
+          <img id="productImage" src="" alt="Teknik katalog görseli" />
+        </article>
+
+        <article class="catalog-card" id="tableImage">
+          <h2>Yük ve deplasman tablosu</h2>
+          <img id="tableImg" src="" alt="Yük ve deplasman tablosu" />
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© 2026 DELKA Savunma</span>
+      <span>www.delkasavunma.com</span>
+    </div>
+  </footer>
+
+  <script>
+    const productData = {
+      "ths-3139": { code: "THS-3139", productImage: "assets/catalog/ths-3139-urun.png", tableImage: "assets/catalog/ths-3139-tablo.png" },
+      "ths-4139": { code: "THS-4139", productImage: "assets/catalog/ths-4139-urun.png", tableImage: "assets/catalog/ths-4139-tablo.png" },
+      "ths-6154": { code: "THS-6154", productImage: "assets/catalog/ths-6154-urun.png", tableImage: "assets/catalog/ths-6154-tablo.png" },
+      "ths-8154": { code: "THS-8154", productImage: "assets/catalog/ths-8154-urun.png", tableImage: "assets/catalog/ths-8154-tablo.png" },
+      "ths-10224": { code: "THS-10224", productImage: "assets/catalog/ths-10224-urun.png", tableImage: "assets/catalog/ths-10224-tablo.png" },
+      "ths-12224": { code: "THS-12224", productImage: "assets/catalog/ths-12224-urun.png", tableImage: "assets/catalog/ths-12224-tablo.png" }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("product") || "ths-3139";
+    const product = productData[slug] || productData["ths-3139"];
+
+    document.title = product.code + " | DELKA Savunma";
+    document.querySelector("#productTitle").textContent = product.code;
+    document.querySelector("#productNote").textContent = product.code + " teknik katalog görseli ve yük/deplasman tablosu.";
+    document.querySelector("#productImage").src = product.productImage;
+    document.querySelector("#productImage").alt = product.code + " teknik katalog görseli";
+    document.querySelector("#tableImg").src = product.tableImage;
+    document.querySelector("#tableImg").alt = product.code + " yük ve deplasman tablosu";
+  </script>
+<script src="active-nav.js"></script>
+</body>
+</html>

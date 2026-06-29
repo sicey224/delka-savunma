@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakkımızda | DELKA Savunma</title>
+  <style>
+    :root {
+      --navy: #152B4D;
+      --blue: #2F5496;
+      --deep: #1F3864;
+      --paper: #F4F6F9;
+      --soft: #EAF2FF;
+      --line: #D8E6F3;
+      --text: #767171;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .menu {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--deep);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a:hover {
+      color: var(--blue);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy), var(--deep));
+      color: #fff;
+      padding: 92px 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 540px;
+      height: 540px;
+      background: url('logo.png') center/contain no-repeat;
+      opacity: 0.08;
+      filter: grayscale(1) brightness(2);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #BFD7F4;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: #E7EEF9;
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 30px;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-card img {
+      position: absolute;
+      right: -60px;
+      bottom: -42px;
+      width: 340px;
+      opacity: 0.13;
+      filter: grayscale(1) brightness(2);
+    }
+
+    .hero-card h2 {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card p {
+      position: relative;
+      z-index: 1;
+      color: #E7EEF9;
+      font-size: 16px;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head .eyebrow {
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.12;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      max-width: 620px;
+      color: var(--text);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 18px 60px rgba(21,43,77,.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(47,84,150,.06), transparent 44%);
+      pointer-events: none;
+    }
+
+    .panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel h3 {
+      font-size: 26px;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--text);
+    }
+
+    .panel ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .why {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--blue);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--text);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 16px 50px rgba(21,43,77,.08);
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .service-card ul {
+      padding-left: 18px;
+      color: var(--text);
+      display: grid;
+      gap: 8px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .list-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 16px 50px rgba(21,43,77,.08);
+    }
+
+    .list-card h3 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .list-card ul {
+      padding-left: 18px;
+      color: var(--text);
+      display: grid;
+      gap: 9px;
+    }
+
+    .test-section {
+      background: linear-gradient(135deg, var(--navy), var(--deep));
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .test-section::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -90px;
+      width: 430px;
+      height: 430px;
+      background: url('logo.png') center/contain no-repeat;
+      opacity: .08;
+      filter: grayscale(1) brightness(2);
+    }
+
+    .test-section .section-head h2,
+    .test-section .info-card h3 {
+      color: #fff;
+    }
+
+    .test-section .section-head p {
+      color: #E7EEF9;
+    }
+
+    .test-section .info-card {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.16);
+      position: relative;
+      z-index: 1;
+    }
+
+    .test-section .info-card p,
+    .test-section .info-card li {
+      color: #E7EEF9;
+    }
+
+    .documents {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .doc-strip {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      color: var(--text);
+      box-shadow: 0 16px 50px rgba(21,43,77,.08);
+    }
+
+    .future-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 16px 50px rgba(21,43,77,.08);
+    }
+
+    .future-card ul {
+      padding-left: 20px;
+      color: var(--text);
+      display: grid;
+      gap: 10px;
+    }
+
+    .cta {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #E7EEF9;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+      cursor: pointer;
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--soft);
+    }
+
+    footer {
+      padding: 30px 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 950px) {
+      .menu {
+        display: none;
+      }
+
+      .hero-grid,
+      .split,
+      .report-grid,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .three-grid,
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .three-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="DELKA Savunma Logo" />
+        <div>DELKA <span>SAVUNMA</span></div>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="#biz-kimiz">Biz Kimiz</a>
+        <a href="#hizmetlerimiz">Hizmetlerimiz</a>
+        <a href="#secim-raporlama">Seçim ve Raporlama</a>
+        <a href="selection-guide.html">Seçim Rehberi</a>
+        <a href="technical-request.html">İzolatör Talep Formu</a>
+        <a href="contact.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Şubat 2026</span>
+          <h1>DELKA Savunma Stratejik Tanıtım</h1>
+          <p>Kara, hava ve deniz platformlarında özellikle savunma sanayi alanında titreşim ve darbe sönümleyici çözümler.</p>
+        </div>
+        <div class="hero-card">
+          <img src="logo.png" alt="DELKA Savunma Logo" />
+          <h2>Wire Rope İzolatör Çözümleri</h2>
+          <p>Titreşim ve şok etkilerine karşı çok yönlü enerji sönümleme sağlayan tel halatlı izolatör yaklaşımı.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="biz-kimiz">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Hakkımızda</span>
+            <h2>Biz Kimiz</h2>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3>Delka Savunma</h3>
+            <ul>
+              <li>Delka Savunma kara, hava ve deniz platformlarında özellikle savunma sanayi alanında titreşim ve darbe sönümleyici çözümler üretme motivasyonuyla kurulmuştur.</li>
+              <li>Bu alanda yerli üretim ihtiyacını gidermeyi hedeflemektedir.</li>
+              <li>Bu alanın yanı sıra bu alanda daimi Ar-Ge çalışmaları yapmak, ihtiyaca yönelik özel çözümler üretmek şirket motivasyonuna dahildir.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Bizim Hikayemiz</h3>
+            <p>Delka Savunma, Temmuz 2025’te faaliyet başlamış; savunma, denizcilik ve otomotiv sektörlerine yönelik titreşim ve darbe sönümleme çözümleri geliştiren bir mühendislik firmasıdır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="neden-tel-halat">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Teknik Yaklaşım</span>
+            <h2>Neden Tel Halat İzolatörler?</h2>
+          </div>
+        </div>
+
+        <div class="three-grid">
+          <div class="info-card">
+            <strong>Tehdit</strong>
+            <h3>Titreşim ve Şok</h3>
+            <p>Titreşim ve şok elektronik sistemlerin gizli düşmanıdır.</p>
+          </div>
+
+          <div class="info-card">
+            <strong>Çözüm</strong>
+            <h3>Çok Yönlü Enerji Sönümleme</h3>
+            <p>Çözüm, çok yönlü enerji sönümleme sağlamaktır.</p>
+          </div>
+
+          <div class="info-card">
+            <strong>Neden</strong>
+            <h3>Dış Ortam Etkileri</h3>
+            <p>Yağ, yakıt, sıcaklık, nem, tuz gibi korozif dış ortam etkilerine karşı etkili ve uzun vadeli çözümlerden biridir. Elastomer çözümlerde bu etkiler rijitlik değiştirir ve bu durum istenmeyen rezonans ve darbe etkilerine sebep olabilir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atolyeden-sahaya">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Üretim</span>
+            <h2>Atölyeden Sahaya</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <ul>
+            <li>Ürünün metal parçaları (lamalar) CNC tezgahlarda üretilmektedir. Bu konuda çözüm ortağımızla birlikte aylık 1000 set lama üretimi yapılabilmektedir.</li>
+            <li>Wire rope izolatör üretiminin kritik safhası olan halat sarım işlemi, bu konuda 10 yıla yakın tecrübede teknisyen çalışanımızla gerçekleştirilmektedir.</li>
+            <li>Böylece aylık 1000 adet izolatör kapasitemiz bulunmaktadır.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetlerimiz" class="why">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Hizmetlerimiz</span>
+            <h2>Hizmetlerimiz</h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>Ürün Tasarımı & Üretimi</h3>
+            <ul>
+              <li>Titreşim ve darbe sönümleme elemanları tasarımı</li>
+              <li>Prototip üretimi ve test süreçlerinin yönetimi</li>
+              <li>İhtiyaca özel mühendislik çözümleri</li>
+              <li>Ürün dayanım ve performans doğrulama çalışmaları</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h3>Mühendislik Danışmanlığı</h3>
+            <ul>
+              <li>Savunma, denizcilik ve otomotiv sektörlerine yönelik teknik danışmanlık</li>
+              <li>Ürün tasarımı, malzeme seçimi ve proses optimizasyonu</li>
+              <li>Proje planlama, fizibilite ve AR-GE yönlendirme hizmetleri</li>
+              <li>Yapısal tasarım</li>
+              <li>İleri mühendislik analizleri</li>
+              <li>Yalın üretim danışmanlığı</li>
+              <li>5S uygulamaları</li>
+              <li>Kanban sistemleri</li>
+              <li>Süreç iyileştirme & endüstriyel danışmanlık</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h3>Yapısal Analiz & Simülasyon</h3>
+            <ul>
+              <li>Statik ve dinamik analizler</li>
+              <li>Statik rijitlik testi</li>
+              <li>Darbe / düşürme simülasyonları</li>
+              <li>Titreşim, yorulma ve ömür analizleri</li>
+              <li>Sonlu Elemanlar Yöntemi (FEA) ile tasarım doğrulama</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="secim-raporlama">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Seçim ve Raporlama</span>
+            <h2>İzolatör Seçimleri ve Raporlanması</h2>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <div class="list-card">
+            <h3>Seçim Kriterleri</h3>
+            <ul>
+              <li>Ekipman kütlesi ve ağırlık merkezi</li>
+              <li>Ekipman en, boy ve yüksekliği</li>
+              <li>Ekipman şok kırılganlık değeri</li>
+              <li>Titreşim kaynağı var mı?</li>
+              <li>Ekipman haricinde maruz kalınan titreşim ve şok bilgisi</li>
+              <li>Platforma ait doğal ve zorlayıcı frekans değerleri (Campbell Diyagramı)</li>
+            </ul>
+          </div>
+
+          <div class="list-card">
+            <h3>Rapor Çıktılarımız</h3>
+            <ul>
+              <li>Üç eksende yataklama frekansı</li>
+              <li>İzolatörlerin statik çökme değerleri</li>
+              <li>Üç yönde sönümlenmiş şok yükü değerleri</li>
+              <li>Ekipman üzerinde titreşim kaynağı varsa sönümlenmiş empedans değerleri</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="test-section" id="test-analiz">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Test & Analiz</span>
+            <h2>Test-Analiz Çözümleri</h2>
+          </div>
+        </div>
+
+        <div class="three-grid">
+          <div class="info-card">
+            <h3>Statik Rijitlik Testi</h3>
+            <p>Kendi tasarımımız olan test makinesi ile 3 eksende statik rijitlik testi yapılmaktadır. Bu veriler hem seçim yaparken hem de analizlerde kullanılmaktadır.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Düşme Testi Senaryoları</h3>
+            <p>Entegrasyon sonrası düşme testi gibi senaryolar analiz edilebilmektedir. Böylece optimum fayda ve zaman kazanılmaktadır.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Yapısal Tasarım</h3>
+            <p>Yapısal tasarım konusunda da hizmet verilebilmektedir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="statik-rijitlik">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Testler</span>
+            <h2>Statik Rijitlik Testleri</h2>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3>10224-40 Rijitlik Test Sonucu</h3>
+            <p>Grafikte görüldüğü üzere, numunelerin rijitlik değerleri benzer seyir göstermektedir. 9 mm deplasmandaki rijitlik değeri referans alınmıştır.</p>
+          </div>
+
+          <div class="panel">
+            <h3>6154-20 Rijitlik Test Sonucu</h3>
+            <p>Rijitlik testi sonucu kuvvet-deplasman grafiği üzerinden değerlendirilir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="documents" id="belgeler">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Belgeler</span>
+            <h2>Belgeler</h2>
+          </div>
+        </div>
+        <div class="doc-strip">Firmamızın sahip olduğu belgeler aşağıdadır.</div>
+      </div>
+    </section>
+
+    <section id="gelecek">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Ar-Ge</span>
+            <h2>Gelecekte Neler Yapabiliriz?</h2>
+          </div>
+        </div>
+
+        <div class="future-card">
+          <ul>
+            <li>Titreşim ve şok sönümleme amaçlı izolatörler kullanılır. Öncesinde analizler, sonrasında ise testleri yapılır.</li>
+            <li>Fakat bazı durumlarda test ortamında simüle etmek mümkün olmamaktadır. Titreşim, şok yüklerinin karma bir biçimde uygulandığı durumlarda ekipmandan veri almanın mümkün olmadığı durumlarda wire rope izolatörlerin lamalarını kompozit yapıp katmanları arasına ivme-ölçer sensörleri yerleştirerek veri toplamak mümkündür.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-box">
+        <div>
+          <h2>İzolatör Talep Formu</h2>
+          <p>Firma, proje, ekipman, şok, titreşim, çevresel koşullar ve ek dosya bilgileri.</p>
+        </div>
+        <a class="btn" href="technical-request.html">Forma Git</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© 2026 DELKA Savunma</span>
+      <span>www.delkasavunma.com</span>
+    </div>
+  </footer>
+<script src="active-nav.js"></script>
+</body>
+</html>

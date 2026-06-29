@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DELKA Savunma | Online Katalog</title>
+  <style>
+    :root {
+      --navy: #152B4D;
+      --blue: #2F5496;
+      --deep: #1F3864;
+      --paper: #F4F6F9;
+      --soft: #EAF2FF;
+      --line: #D8E6F3;
+      --text: #767171;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1180px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand span { color: var(--blue); }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--deep);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a:hover { color: var(--blue); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0;
+      background: linear-gradient(135deg, var(--navy), var(--deep));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -120px;
+      width: 520px;
+      height: 520px;
+      background: url('logo.png') center/contain no-repeat;
+      opacity: .08;
+      filter: grayscale(1) brightness(2);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #BFD7F4;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #E7EEF9;
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .primary { background: #fff; color: var(--navy); }
+    .primary:hover { transform: translateY(-2px); background: #EAF2FF; }
+
+    .outline {
+      border-color: rgba(255,255,255,.34);
+      color: #fff;
+      background: rgba(255,255,255,.06);
+    }
+
+    .outline:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+
+    .visual {
+      min-height: 360px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,.22);
+    }
+
+    .visual img {
+      position: absolute;
+      inset: 36px;
+      width: calc(100% - 72px);
+      height: calc(100% - 72px);
+      object-fit: contain;
+      opacity: .28;
+      filter: grayscale(1) brightness(2);
+    }
+
+    section { padding: 76px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-head .eyebrow { color: var(--blue); margin-bottom: 10px; }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      color: var(--navy);
+    }
+
+    .section-head p { max-width: 620px; color: var(--text); }
+
+    .summary-section { background: #fff; border-bottom: 1px solid var(--line); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 16px 50px rgba(21,43,77,.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(47,84,150,.08), transparent 48%);
+      pointer-events: none;
+    }
+
+    .summary-card > * { position: relative; z-index: 1; }
+    .summary-card strong { display: block; color: var(--blue); font-size: 13px; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 10px; }
+    .summary-card h3 { color: var(--navy); font-size: 26px; margin-bottom: 12px; }
+    .summary-card p { color: var(--text); margin-bottom: 20px; }
+    .summary-card a { color: var(--blue); font-weight: 900; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 50px rgba(21,43,77,.08);
+      transition: .2s;
+    }
+
+    .product-card:hover { transform: translateY(-5px); border-color: var(--blue); }
+    .product-card h3 { font-size: 26px; color: var(--navy); margin-bottom: 20px; }
+    .product-card a { color: var(--blue); font-weight: 900; }
+
+    .catalog-shell {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(21,43,77,.12);
+    }
+
+    .catalog-top {
+      min-height: 64px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-top span { color: #BFD7F4; font-size: 14px; }
+    .viewer { padding: 28px; background: #EAF2FF; }
+
+    .book {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .page {
+      min-height: 430px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 32px rgba(21,43,77,.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--blue);
+    }
+
+    .page h3 {
+      font-size: 30px;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .mini-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .page-list {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+      color: var(--deep);
+      font-weight: 800;
+    }
+
+    .page-list span {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+    }
+
+    .process {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      background: var(--paper);
+      transition: .2s;
+    }
+
+    .process-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .process-card strong { display: block; color: var(--blue); font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 8px; }
+    .process-card h3 { color: var(--navy); font-size: 22px; }
+
+    .cta {
+      background: linear-gradient(135deg, var(--navy), var(--deep));
+      color: #fff;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cta h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin-bottom: 12px; }
+    .cta p { color: #E7EEF9; }
+    .cta .primary { background: #fff; color: var(--navy); }
+
+    footer {
+      padding: 30px 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 1000px) {
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .menu { display: none; }
+      .hero-grid, .book, .cta-box, .summary-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .grid, .process-grid { grid-template-columns: 1fr; }
+      .viewer { padding: 14px; }
+      .page { min-height: auto; }
+      .nav { height: auto; padding: 16px 0; }
+      .brand img { width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="DELKA Savunma Logo" />
+        <div>DELKA <span>SAVUNMA</span></div>
+      </a>
+
+      <nav class="menu">
+        <a href="aboutus.html">Hakkımızda</a>
+        <a href="services.html">Hizmetlerimiz</a>
+        <a href="#products">Ürünler</a>
+        <a href="selection-guide.html">Seçim Rehberi</a>
+        <a href="technical-request.html">İzolatör Talep Formu</a>
+        <a href="contact.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">DELKA SAVUNMA</span>
+          <h1>Tel Halatlı İzolatörler</h1>
+          <p>Şok ve titreşim yüklerini sönümlemek amacıyla kullanılacak tel halatlı izolatör ürün serileri.</p>
+          <div class="btns">
+            <a class="btn primary" href="#products">Ürün Serileri</a>
+            <a class="btn outline" href="aboutus.html">Hakkımızda</a>
+            <a class="btn outline" href="services.html">Hizmetlerimiz</a>
+          </div>
+        </div>
+
+        <div class="visual">
+          <img src="logo.png" alt="DELKA Savunma Logo" />
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-section" id="summary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Delka Savunma</span>
+            <h2>Kurumsal ve Mühendislik Yaklaşımı</h2>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <strong>Hakkımızda</strong>
+            <h3>Delka Savunma’yı Tanıyın</h3>
+            <p>Delka Savunma, Temmuz 2025’te faaliyet başlamış; savunma, denizcilik ve otomotiv sektörlerine yönelik titreşim ve darbe sönümleme çözümleri geliştiren bir mühendislik firmasıdır.</p>
+            <a href="aboutus.html">Hakkımızda sayfasına git →</a>
+          </article>
+
+          <article class="summary-card">
+            <strong>Hizmetlerimiz</strong>
+            <h3>Ürün Tasarımı, Danışmanlık ve Analiz</h3>
+            <p>Ürün tasarımı ve üretimi, mühendislik danışmanlığı, yapısal analiz ve simülasyon hizmetleri sunulur.</p>
+            <a href="services.html">Hizmetlerimizi incele →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Ürünler</span>
+            <h2>Ürün Serileri</h2>
+          </div>
+          <p>Ürün detaylarında katalog görselleri ve teknik tablolar PDF açmadan ayrı sayfada görüntülenebilir.</p>
+        </div>
+
+        <div class="grid">
+          <div class="product-card"><h3>THS-3139</h3><a href="product-detail.html?product=ths-3139">Detayları İncele →</a></div>
+          <div class="product-card"><h3>THS-4139</h3><a href="product-detail.html?product=ths-4139">Detayları İncele →</a></div>
+          <div class="product-card"><h3>THS-6154</h3><a href="product-detail.html?product=ths-6154">Detayları İncele →</a></div>
+          <div class="product-card"><h3>THS-8154</h3><a href="product-detail.html?product=ths-8154">Detayları İncele →</a></div>
+          <div class="product-card"><h3>THS-10224</h3><a href="product-detail.html?product=ths-10224">Detayları İncele →</a></div>
+          <div class="product-card"><h3>THS-12224</h3><a href="product-detail.html?product=ths-12224">Detayları İncele →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Dokümanlar</span>
+            <h2>Kurumsal ve Teknik Dokümanlar</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <a class="process-card" href="aboutus.html">
+            <strong>Hakkımızda</strong>
+            <h3>Delka Savunma Hakkımızda</h3>
+          </a>
+
+          <a class="process-card" href="services.html">
+            <strong>Hizmetlerimiz</strong>
+            <h3>Teknik ve Mühendislik Hizmetleri</h3>
+          </a>
+
+          <a class="process-card" href="selection-guide.html">
+            <strong>DELKA-GD-001</strong>
+            <h3>Tel Halatlı İzolatör Seçim Rehberi</h3>
+          </a>
+
+          <a class="process-card" href="technical-request.html">
+            <strong>Form</strong>
+            <h3>İzolatör Talep Formu</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-box">
+        <div>
+          <h2>İzolatör Talep Formu</h2>
+          <p>Firma, proje, ekipman, şok, titreşim, çevresel koşullar ve ek dosya bilgileri.</p>
+        </div>
+        <a class="btn primary" href="technical-request.html">Forma Git</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© 2026 DELKA Savunma</span>
+      <span>www.delkasavunma.com</span>
+    </div>
+  </footer>
+ <script src="active-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tel Halatlı İzolatör Seçim Rehberi | DELKA Savunma</title>
+  <style>
+    :root{
+      --navy:#152B4D;
+      --blue:#2F5496;
+      --deep:#1F3864;
+      --paper:#F4F6F9;
+      --soft:#EAF2FF;
+      --line:#D8E6F3;
+      --text:#767171;
+      --white:#FFFFFF;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:var(--paper);color:var(--navy);line-height:1.65}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+
+    header{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy);letter-spacing:.4px}
+    .brand img{width:42px;height:42px;object-fit:contain}
+    .brand span{color:var(--blue)}
+    .menu{display:flex;gap:22px;color:var(--deep);font-size:14px;font-weight:800}
+    .menu a:hover{color:var(--blue)}
+
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;padding:88px 0}
+    .hero::after{content:"";position:absolute;right:-90px;bottom:-130px;width:520px;height:520px;background:url('logo.png') center/contain no-repeat;opacity:.08;filter:grayscale(1) brightness(2);pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:880px}
+    .eyebrow{display:inline-block;color:#BFD7F4;text-transform:uppercase;letter-spacing:2px;font-weight:900;font-size:13px;margin-bottom:14px}
+    h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin-bottom:18px}
+    .hero p{color:#E7EEF9;font-size:18px;max-width:820px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:14px 22px;font-weight:900;font-size:14px;border:1px solid transparent;transition:.2s;cursor:pointer}
+    .btn-primary{background:#fff;color:var(--navy)}
+    .btn-primary:hover{transform:translateY(-2px);background:#EAF2FF}
+    .btn-outline{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34);color:#fff}
+    .btn-outline:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+
+    section{padding:54px 0}
+    .doc-shell{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 70px rgba(21,43,77,.10);overflow:hidden}
+    .doc-meta{background:var(--navy);color:#fff;padding:24px 28px;display:grid;grid-template-columns:1.2fr .8fr .9fr;gap:18px;align-items:center}
+    .doc-meta strong{font-size:18px;display:block;margin-bottom:4px}
+    .doc-meta span{color:#BFD7F4;font-size:14px}
+    .doc-body{padding:32px}
+
+    .toc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+    .toc a{display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:900;color:var(--deep)}
+    .toc a:hover{border-color:var(--blue);color:var(--blue)}
+
+    .intro{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--text);margin-bottom:28px}
+    .chapter{margin-top:30px}
+    .chapter-title{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+    .chapter-title h2{font-size:26px;color:var(--navy);line-height:1.2}
+    .step-grid{display:grid;gap:18px}
+    .step{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px;box-shadow:0 10px 34px rgba(21,43,77,.06)}
+    .step h3{font-size:23px;color:var(--navy);line-height:1.25;margin-bottom:12px}
+    .step ul{padding-left:20px;color:var(--text)}
+    .step li{margin:8px 0}
+    .step strong{color:var(--deep)}
+
+    .table-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:22px;background:#fff}
+    .table-head{background:var(--navy);color:#fff;padding:17px 20px;font-weight:900}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+    th{background:#FAFCFF;color:var(--navy);font-size:14px}
+    td{color:var(--text)}
+    tr:last-child td{border-bottom:none}
+
+    .note-block{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:20px;color:var(--text)}
+    .signature{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+    .signature-box{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px;color:var(--text);min-height:120px}
+    .signature-box strong{display:block;color:var(--navy);margin-bottom:20px}
+    .back{display:inline-flex;color:var(--blue);font-weight:900;margin-top:30px}
+
+    .pdf-modal{display:none;position:fixed;inset:0;background:rgba(21,43,77,.78);z-index:999;align-items:center;justify-content:center;padding:22px}
+    .pdf-modal:target{display:flex}
+    .pdf-box{width:min(1120px,96vw);height:min(820px,92vh);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.34)}
+    .pdf-head{height:66px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+    .pdf-head strong{font-size:17px}
+    .close{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:24px;color:#fff}
+    .close:hover{background:#fff;color:var(--navy)}
+    .pdf-frame{width:100%;height:calc(100% - 66px);border:0;background:#fff}
+
+    footer{padding:30px 0;background:#fff;border-top:1px solid var(--line);color:var(--text);font-size:14px}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+    @media(max-width:900px){
+      .menu{display:none}
+      .doc-meta,.toc,.signature{grid-template-columns:1fr}
+      .doc-body{padding:22px}
+      th,td{display:block;width:100%}
+      tr{display:block;border-bottom:1px solid var(--line)}
+      td{border-bottom:none}
+      .nav{height:auto;padding:16px 0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="DELKA Savunma Logo" />
+        <div>DELKA <span>SAVUNMA</span></div>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="#site-view">Sitede Görüntüle</a>
+        <a href="#pdf-viewer">PDF Aç</a>
+        <a href="technical-request.html">İzolatör Talep Formu</a>
+        <a href="contact.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">DELKA-GD-001</span>
+        <h1>DELKA SAVUNMA TEL HALATLI İZOLATÖR SEÇİM REHBERİ</h1>
+        <p>Şok ve titreşim izolatörü seçim adımları.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#site-view">Siteden Oku</a>
+          <a class="btn btn-outline" href="#pdf-viewer">PDF Olarak Aç</a>
+          <a class="btn btn-outline" href="docs/Delka_Savunma_Izolator_Secim_Rehberi_2026_05.pdf" target="_blank">Yeni Sekmede PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="site-view">
+      <div class="container doc-shell">
+        <div class="doc-meta">
+          <div><strong>Doküman No</strong><span>DELKA-GD-001</span></div>
+          <div><strong>Tarih</strong><span>03.05.2026</span></div>
+          <div><strong>Konu</strong><span>Şok ve Titreşim İzolatörü Seçim Adımları</span></div>
+        </div>
+
+        <div class="doc-body">
+          <nav class="toc">
+            <a href="#adimlar">Seçim Adımları</a>
+            <a href="#sistem-verileri">Sistem Verileri</a>
+            <a href="#titresim">Titreşim Boyutlandırma</a>
+            <a href="#sok">Şok Boyutlandırma</a>
+            <a href="#dogrulama">Doğrulama</a>
+            <a href="#sonuc">Sonuç</a>
+          </nav>
+
+          <div class="intro">
+            Bu rehber, sistemlerin maruz kaldığı şok ve titreşim yüklerini sönümlemek amacıyla kullanılacak Delka Savunma tel halatlı (wire rope) izolatörlerinin doğru seçimi için gerekli mühendislik adımlarını tanımlar.
+          </div>
+
+          <div class="chapter" id="adimlar">
+            <div class="chapter-title"><h2>Şok ve Titreşim İzolatörü Seçim Adımları</h2></div>
+            <div class="step-grid">
+              <article class="step">
+                <h3>ADIM 1: Yük ve Ağırlık Dağılımının Belirlenmesi</h3>
+                <ul>
+                  <li>Doğru izolatörü seçmenin ilk adımı, her bir izolatörün üzerine düşen statik yükü hesaplamaktır.</li>
+                  <li><strong>Toplam Ağırlık (W):</strong> Ekipmanın toplam ağırlığı belirlenir.</li>
+                  <li><strong>Ağırlık Merkezi (CG):</strong> Ağırlık merkezinin geometrik merkeze olan uzaklığı analiz edilir. Eğer ağırlık merkezi simetrik ise, toplam ağırlık montaj noktası sayısına (N) bölünür.</li>
+                  <li><strong>İzolatör Başına Düşen Yük:</strong> P = W / N formülü ile hesaplanır. Ağırlık merkezi asimetrik ise, moment dengesi kurularak ağır tarafa düşen yük ayrıca hesaplanmalı ve o bölge için farklı rijitlikte bir izolatör seçimi değerlendirilmelidir.</li>
+                </ul>
+              </article>
+
+              <article class="step">
+                <h3>ADIM 2: Montaj Oryantasyonunun (Yönelim) Seçilmesi</h3>
+                <ul>
+                  <li>Tel halatlı izolatörlerin yay katsayısı (stiffness), yüke maruz kaldıkları eksene göre değişiklik gösterir. Montaj tipi, sönümleme performansını doğrudan etkiler.</li>
+                  <li><strong>Basma (Compression):</strong> En yüksek yük taşıma kapasitesini sunar. Halatların dikey eksende ezilmesiyle çalışır.</li>
+                  <li><strong>Kayma (Shear) ve Yuvarlanma (Roll):</strong> Halatların yatay eksende esnemesidir. Basmaya göre çok daha yumuşaktır (düşük yay katsayısı), bu nedenle titreşim izolasyon performansı çok daha yüksektir, ancak taşıma kapasitesi daha düşüktür.</li>
+                  <li><strong>45° Açılı Montaj (Tension / Compression):</strong> Hem dikey hem de yatay yüklerin dengeli sönümlenmesi gereken durumlarda tercih edilir.</li>
+                </ul>
+              </article>
+
+              <article class="step">
+                <h3>ADIM 3: Titreşim İzolasyonu Analizi</h3>
+                <ul>
+                  <li>Sistemin çalışma koşullarındaki titreşimleri izole etmek için doğru doğal frekansa (fn) sahip ürün seçilmelidir.</li>
+                  <li><strong>Zorlayıcı Frekans (fd):</strong> Cihazın veya platformun ürettiği ana titreşim frekansı (Hz) belirlenir (Örn: Motor devri, pervane frekansı).</li>
+                  <li><strong>İzolasyon Kriteri:</strong> Etkili bir izolasyon için izolatörlü sistemin doğal frekansı, zorlayıcı frekansın en fazla %70'i olmalıdır. Genel mühendislik pratiğinde hedeflenen oran: fn ≤ fd / 3 şeklindedir.</li>
+                  <li><strong>Seçim:</strong> Hedeflenen doğal frekansa ulaşmak için yük/rijitlik eğrilerinden uygun halat çapı ve sarım sayısına sahip izolatör belirlenir.</li>
+                </ul>
+              </article>
+
+              <article class="step">
+                <h3>ADIM 4: Şok İzolasyonu ve Deplasman (Defleksiyon) Kontrolü</h3>
+                <ul>
+                  <li>Askeri standartlardaki (MIL-S-901D, MIL-STD-810H vb.) şok girişlerini sönümlemek için izolatörün yeterli esneme payına sahip olması gerekir.</li>
+                  <li><strong>Giriş Şoku ve Kırılganlık Seviyesi:</strong> Sisteme etki edecek şok (Örn: 40G, 11ms) ve cihazın dayanabileceği maksimum şok (Fragility Level - Örn: 15G) belirlenir.</li>
+                  <li><strong>Dinamik Defleksiyon:</strong> Cihazın 15G'de kalması için izolatörün ne kadar esnemesi gerektiği (deplasman) hesaplanır.</li>
+                  <li><strong>Çarpışma Kontrolü (Sway Space):</strong> Seçilen izolatörün izin verdiği maksimum deplasman, cihazın etrafındaki serbest boşluktan fazla olmamalıdır. Aksi takdirde cihaz şaseye çarpabilir.</li>
+                </ul>
+              </article>
+
+              <article class="step">
+                <h3>ADIM 5: Model, Boyut ve Malzeme Seçimi</h3>
+                <ul>
+                  <li>Yukarıdaki statik ve dinamik analizler sonucunda elde edilen verilere göre uygun ürün ailesi seçilir.</li>
+                  <li><strong>Halat Çapı ve Seri Seçimi:</strong> Yüksek şok sönümleme gerektiren durumlarda kalın halatlı serilere yönelinmelidir. Örneğin; 12 mm tel halat çapına sahip THS-12224 veya 4208 serisi, yüksek enerji yutma kapasitesi gerektiren senaryolar için uygun bir başlangıç noktasıdır.</li>
+                  <li><strong>Çevresel Koşullar:</strong> Tuzlu su, korozyon veya kimyasal maruziyeti olan projelerde, halat ve gövde (retainer) malzemesi olarak mutlaka standart ürünler yerine paslanmaz çelik (AISI 316 / 304) tercih edilmelidir.</li>
+                </ul>
+              </article>
+
+              <article class="step">
+                <h3>ADIM 6: Doğrulama ve Test</h3>
+                <ul>
+                  <li>Seçilen izolatörün teorik değerleri (yay katsayısı, sönümleme oranı), şok ve titreşim profilleri kullanılarak bilgisayar destekli mühendislik yazılımları ile simüle edilmeli ve seçim doğrulanmalıdır.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="chapter" id="sistem-verileri">
+            <div class="table-card">
+              <div class="table-head">BÖLÜM I: SİSTEM VERİLERİ (SYSTEM DATA)</div>
+              <table>
+                <thead>
+                  <tr><th>Parametre / Açıklama</th><th>Hesaplama Formülü</th><th>Metrik Değer Girdisi</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Toplam Desteklenen Yük (WT)</td><td>WT = ...... kg × 9.81</td><td>WT = ............ N</td></tr>
+                  <tr><td>2. İzolatör Sayısı (n)</td><td></td><td>n = ............</td></tr>
+                  <tr><td>3. İzolatör Başına Statik Yük (W)<br>(Merkezi bir ağırlık merkezi varsayar)</td><td>W = WT / n</td><td>W = ............ N</td></tr>
+                  <tr><td>4. Yük Ekseni</td><td>Basma, Kayma, Yuvarlanma,<br>45° Basma/Yuvarlanma</td><td>Seçilen Eksen:<br>....................................</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chapter" id="titresim">
+            <div class="table-card">
+              <div class="table-head">BÖLÜM II: TİTREŞİM BOYUTLANDIRMA (VIBRATION SIZING)</div>
+              <table>
+                <thead>
+                  <tr><th>Parametre / Açıklama</th><th>Hesaplama Formülü</th><th>Metrik Değer Girdisi</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Girdi Uyarma Frekansı (fi)</td><td>fi = ...... Hz (= rpm / 60)</td><td>fi = ............ Hz</td></tr>
+                  <tr><td>2. Sistem Doğal Frekansı (fn)<br>(%80 izolasyon hedeflenir)</td><td>fn = fi / 3.0</td><td>fn = ............ Hz</td></tr>
+                  <tr><td>3. Max. İzolatör Titreşim Rijitliği (Kv)<br>(g = 9.81 m/s2)</td><td>Kv = [W(2πfn)2] / g</td><td>Kv = ............ N/m</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note-block" id="dogrulama">
+              <strong>4. İzolatör Seçimi Doğrulaması (Titreşim):</strong><br>
+              Hesaplanan değerleri her izolatör için tablolarda sağlanan istenen yük ekseni teknik verileriyle karşılaştırarak bir izolatör seçin.<br><br>
+              · a.) Hesaplanan W değeri, izolatörün maksimum statik yükünden az olmalıdır.<br>
+              · b.) İzolatörün titreşim rijitliği, hesaplanan maksimum Kv değerinden az olmalıdır.
+            </div>
+          </div>
+
+          <div class="chapter" id="sok">
+            <div class="table-card">
+              <div class="table-head">BÖLÜM III: ŞOK BOYUTLANDIRMA (SHOCK SIZING)</div>
+              <table>
+                <thead>
+                  <tr><th>Parametre / Açıklama</th><th>Hesaplama Formülü</th><th>Metrik Değer Girdisi</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Max. İletilen İvme Sınırı (AT)</td><td></td><td>AT = ............ G</td></tr>
+                  <tr><td>2. Şok Girdi Hızı (V)<br>(Serbest Düşme: V = √(2gh))<br>(g = 9.81 m/s2, h: Düşüş Yüksekliği - m)</td><td>V = ............ m/s</td><td>V = ............ m/s</td></tr>
+                  <tr><td>3. Min. İzolatör Defleksiyonu (Dmin)</td><td>Dmin = V2 / [g(AT)]</td><td>Dmin = ............ m</td></tr>
+                  <tr><td>4. Max. İzolatör Şok Rijitliği (Ks)</td><td>Ks = W(V/Dmin)2 / g</td><td>Ks = ............ N/m</td></tr>
+                  <tr><td>6. Gerçek Defleksiyon Kontrolü (Dactual)<br>(Katalogdan seçilen Ks değeri ile)</td><td>Dactual = V / √[(Ks · g) / W]</td><td>Dactual = ............ m</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note-block">
+              <strong>5. İzolatör Seçimi Doğrulaması (Şok):</strong><br>
+              · a.) Hesaplanan W değeri, izolatörün maksimum statik yükünden az olmalıdır.<br>
+              · b.) Hesaplanan Dmin, izolatörün maksimum deplasmanından az olmalıdır. (Not: Metrik deplasmanlar hesaplamada metre (m) cinsinden bulunurken, teknik katalog verileri milimetre (mm) cinsinden olabilir. Dönüşüme dikkat ediniz.)<br>
+              · c.) İzolatörün şok rijitliği, hesaplanan maksimum Ks değerinden az olmalıdır.
+            </div>
+          </div>
+
+          <div class="chapter" id="sonuc">
+            <div class="chapter-title"><h2>7. Sonuç</h2></div>
+            <div class="note-block">
+              Eğer Adım 6'da hesaplanan Dactual değeri, seçilen izolatörün fiziksel maksimum deplasman sınırını aşıyorsa, katalogdan daha yüksek deplasman kapasitesine sahip başka bir izolatör seçin ve 5. ile 6. adımları tekrarlayın.
+            </div>
+
+            <div class="signature">
+              <div class="signature-box"><strong>Hazırlayan:</strong>Mühendislik Departmanı<br><br>........................................</div>
+              <div class="signature-box"><strong>Onaylayan:</strong>Yönetim Kurulu<br><br>........................................</div>
+            </div>
+          </div>
+
+          <a class="back" href="index.html">← Ana Sayfaya Dön</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="pdf-viewer" class="pdf-modal">
+      <div class="pdf-box">
+        <div class="pdf-head">
+          <strong>DELKA Savunma Tel Halatlı İzolatör Seçim Rehberi — PDF</strong>
+          <a class="close" href="#site-view">×</a>
+        </div>
+        <!-- PDF dosyasını şu yola koy: docs/Delka_Savunma_Izolator_Secim_Rehberi_2026_05.pdf -->
+        <iframe class="pdf-frame" src="docs/Delka_Savunma_Izolator_Secim_Rehberi_2026_05.pdf#toolbar=1&navpanes=0&scrollbar=1"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Mayıs 2026</span>
+      <span>www.delkasavunma.com</span>
+      <span>Delka Savunma</span>
+    </div>
+  </footer>
+<script src="active-nav.js"></script>
+</body>
+</html>

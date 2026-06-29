@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İzolatör Talep Formu | DELKA Savunma</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css" />
+  <style>
+    :root{--navy:#152B4D;--blue:#2F5496;--deep:#1F3864;--paper:#F4F6F9;--line:#D8E6F3;--text:#767171;--white:#fff}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    body{background:var(--paper);color:var(--navy);line-height:1.6}
+    a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy)}.brand img{width:42px;height:42px;object-fit:contain}.brand span{color:var(--blue)}
+    .menu{display:flex;gap:22px;color:var(--deep);font-size:14px;font-weight:800}.menu a:hover{color:var(--blue)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;padding:78px 0}
+    .hero:after{content:"";position:absolute;right:-80px;bottom:-110px;width:480px;height:480px;background:url('logo.png') center/contain no-repeat;opacity:.08;filter:grayscale(1) brightness(2)}
+    .hero-content{position:relative;z-index:1}.eyebrow{display:inline-block;color:#BFD7F4;text-transform:uppercase;letter-spacing:2px;font-weight:900;font-size:13px;margin-bottom:14px}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin-bottom:18px}.hero p{max-width:780px;color:#E7EEF9;font-size:18px}
+    section{padding:54px 0}.form-shell{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 70px rgba(21,43,77,.10);overflow:hidden}
+    .form-head{padding:24px 28px;background:var(--navy);color:#fff}.form-head strong{font-size:20px}.form-head span{display:block;color:#BFD7F4;margin-top:4px}
+    .form-body{padding:30px}.form-section{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:24px;background:#fff}
+    .form-section h2{background:#EAF2FF;color:var(--navy);font-size:22px;padding:18px;border-bottom:1px solid var(--line)}
+    .fields{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.field.full{grid-column:1/-1}
+    label{display:block;font-size:14px;font-weight:900;color:var(--deep);margin-bottom:8px}
+    input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--navy);font-size:15px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,84,150,.12)}textarea{min-height:110px;resize:vertical}
+    .checks{display:flex;flex-wrap:wrap;gap:12px}.check{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--deep);background:var(--paper);font-weight:700}.check input{width:auto}
+    .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.iti{width:100%}.iti input{width:100%;padding-left:98px!important}.iti--separate-dial-code .iti__selected-country{background:#F4F6F9!important;border-radius:12px 0 0 12px}.iti__selected-dial-code{font-weight:800;color:var(--navy)}.iti__country-list{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 18px 50px rgba(21,43,77,.22);border-radius:12px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap}.btn{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:14px 22px;font-weight:900;cursor:pointer}.btn.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}
+    footer{padding:30px 0;background:#fff;border-top:1px solid var(--line);color:var(--text);font-size:14px}
+    @media(max-width:860px){.menu{display:none}.fields{grid-template-columns:1fr}.triple{grid-template-columns:1fr}.nav{height:auto;padding:16px 0}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><img src="logo.png" alt="DELKA Savunma Logo"><div>DELKA <span>SAVUNMA</span></div></a>
+      <nav class="menu"><a href="index.html">Ana Sayfa</a><a href="selection-guide.html">Seçim Rehberi</a><a href="contact.html">İletişim</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><div class="container hero-content"><span class="eyebrow">Mayıs 2026</span><h1>İzolatör Talep Formu</h1><p>BÖLÜM 1: İletişim ve Proje Bilgileri</p></div></section>
+
+    <section>
+      <div class="container form-shell">
+        <div class="form-head"><strong>DELKA Savunma İzolatör Talep Formu</strong><span>www.delkasavunma.com</span></div>
+
+        <form class="form-body" action="send-request.php" method="post">
+          <div class="form-section"><h2>BÖLÜM 1: İLETİŞİM VE PROJE BİLGİLERİ</h2><div class="fields"><div class="field"><label>Firma Adı</label><input name="firma_adi" type="text"></div><div class="field"><label>Adı Soyadı</label><input name="adi_soyadi" type="text"></div><div class="field"><label>E-posta</label><input name="email" type="email"></div><div class="field"><label>Telefon</label><input id="phone" name="phone" type="tel"><input id="fullPhone" name="fullPhone" type="hidden"></div><div class="field full"><label>Adres</label><input name="adres" type="text"></div><div class="field full"><label>Proje Adı / Tanımı</label><textarea name="proje_tanimi"></textarea></div><div class="field full"><label>Uygulama Alanı</label><div class="checks"><label class="check"><input type="checkbox" name="uygulama[]" value="Deniz">Deniz (Naval)</label><label class="check"><input type="checkbox" name="uygulama[]" value="Kara Araçları">Kara Araçları</label><label class="check"><input type="checkbox" name="uygulama[]" value="Hava">Hava</label><label class="check"><input type="checkbox" name="uygulama[]" value="Endüstriyel">Endüstriyel</label></div></div></div></div>
+
+          <div class="form-section"><h2>BÖLÜM 2: EKİPMAN BİLGİLERİ</h2><div class="fields"><div class="field full"><label>Ekipman Tanımı</label><input name="ekipman_tanimi" type="text" placeholder="Örn: Elektronik Kabin, Jeneratör, Kamera vb."></div><div class="field full"><label>Ekipman Ölçüleri (G x B x Y)</label><div class="triple"><input name="olcu_g" placeholder="G: ……… mm"><input name="olcu_b" placeholder="B: ……… mm"><input name="olcu_y" placeholder="Y: ……… mm"></div></div><div class="field"><label>Ekipman Kütlesi</label><input name="kutle" placeholder="……… kg"></div><div class="field"><label>Ağırlık Merkezi (X, Y, Z)</label><input name="agirlik_merkezi" placeholder="X: ……… mm"></div><div class="field"><label>Atalet Momentleri (Ixx, Iyy, Izz)</label><input name="atalet" placeholder="Ixx: ……… kg/m²"></div><div class="field"><label>Bağlantı Şekli ve Adedi</label><input name="baglanti" placeholder="Tabandan: ……… adet, Sırttan: ……… adet"></div><div class="field full"><label>İzin Verilen Deplasman (Sway Space)</label><div class="triple"><input name="sway_x" placeholder="x: Max: ……… mm"><input name="sway_y" placeholder="y: Max: ……… mm"><input name="sway_z" placeholder="z: Max: ……… mm"></div></div></div></div>
+
+          <div class="form-section"><h2>BÖLÜM 3: ŞOK VE TİTREŞİM BİLGİLERİ</h2><div class="fields"><div class="field full"><label>3.1. Şok Seviyesi Bilgileri - SRS (Shock Response Spectrum)</label><input name="srs" placeholder="İvme: ……… m/s² | Hız: ……… m/s | Deplasman: ……… mm"></div><div class="field full"><label>Klasik Şok Girişi</label><input name="klasik_sok" placeholder="Profil: Yarı Sinüs / Testere Dişi vb. | İvme (G): ……… g | Süre: ……… ms"></div><div class="field"><label>İlgili Standart</label><input name="standart" placeholder="MIL-STD-810H / MIL-S-901D / Diğer: ………………"></div><div class="field"><label>Cihaz Şok Dayanım Sınırı (Fragility)</label><input name="fragility" placeholder="Max: ……… g"></div><div class="field full"><label>3.2. Titreşim Seviyesi Bilgileri</label><div class="checks"><label class="check"><input type="checkbox" name="sinuzoidal" value="Profil ektedir">Sinüzoidal Tarama Girişi - Profil ektedir.</label><label class="check"><input type="checkbox" name="random" value="PSD Tablosu ektedir">Rastgele (Random) Titreşim - PSD Tablosu ektedir.</label></div></div><div class="field"><label>İzolasyon Hedefi (fn)</label><input name="fn" placeholder="……… Hz (Doğal Frekans)"></div></div></div>
+
+          <div class="form-section"><h2>BÖLÜM 4: ÇEVRESEL KOŞULLAR VE MALZEME</h2><div class="fields"><div class="field"><label>Çalışma Sıcaklığı</label><input name="sicaklik" placeholder="Min: ……… °C, Mak: ……… °C"></div><div class="field"><label>Kimyasal Teması (Yağ, Yakıt vb.)</label><div class="checks"><label class="check"><input type="radio" name="kimyasal" value="Var">Var</label><label class="check"><input type="radio" name="kimyasal" value="Yok">Yok</label></div></div><div class="field"><label>Atmosferik Şartlara Maruziyet</label><div class="checks"><label class="check"><input type="radio" name="atmosfer" value="Kapalı Ortam">Kapalı Ortam</label><label class="check"><input type="radio" name="atmosfer" value="Açık Hava">Açık Hava</label></div></div><div class="field"><label>Korozyon / Tuz Sisi Durumu</label><div class="checks"><label class="check"><input type="radio" name="korozyon" value="Var">Var (Marine Tipi)</label><label class="check"><input type="radio" name="korozyon" value="Yok">Yok</label></div></div><div class="field full"><label>Malzeme Tercihi</label><div class="checks"><label class="check"><input type="checkbox" name="malzeme[]" value="Standart">Standart</label><label class="check"><input type="checkbox" name="malzeme[]" value="AISI 304">AISI 304</label><label class="check"><input type="checkbox" name="malzeme[]" value="AISI 316">AISI 316 Paslanmaz</label></div></div></div></div>
+
+          <div class="form-section"><h2>BÖLÜM 5: DİĞER NOTLAR VE EKLER</h2><div class="fields"><div class="field full"><label>Ek Notlar</label><textarea name="ek_notlar" placeholder="Lütfen varsa özel montaj kısıtlarını veya spesifik çalışma senaryolarını belirtiniz"></textarea></div><div class="field full"><label>Ekli Dosyalar</label><div class="checks"><label class="check"><input type="checkbox" name="ekler[]" value="3D Model">3D Model (STEP/IGES)</label><label class="check"><input type="checkbox" name="ekler[]" value="Teknik Şartname">Teknik Şartname</label><label class="check"><input type="checkbox" name="ekler[]" value="Test Profili">Test Profili</label></div></div></div></div>
+
+          <div class="actions"><button class="btn" type="submit">Gönder</button><a class="btn secondary" href="index.html">Ana Sayfaya Dön</a></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">www.delkasavunma.com</div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+  <script>
+    const phoneInput=document.querySelector('#phone');const fullPhoneInput=document.querySelector('#fullPhone');const form=document.querySelector('form');
+    const iti=window.intlTelInput(phoneInput,{initialCountry:'tr',separateDialCode:true,nationalMode:false,allowDropdown:true,autoPlaceholder:'aggressive',formatAsYouType:true,countrySearch:true,loadUtils:()=>import('https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js')});
+    form.addEventListener('submit',()=>{fullPhoneInput.value=iti.getNumber();});
+  </script>
+<script src="active-nav.js"></script>
+</body>
+</html>
